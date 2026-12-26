@@ -1,0 +1,14 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: operating_cash_balance
+      - name: deposits_withdrawals_operating_cash
+      - name: public_debt_transactions
+      - name: adjustment_public_debt_transactions_cash_basis
+      - name: debt_subject_to_limit
+      - name: inter_agency_tax_transfers
+      - name: income_tax_refunds_issued
+      - name: federal_tax_deposits
+      - name: short_term_cash_investments
