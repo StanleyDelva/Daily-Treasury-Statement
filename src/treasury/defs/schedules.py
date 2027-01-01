@@ -10,7 +10,7 @@ def schedules():
         schedules=[
             dg.ScheduleDefinition(
                 job=daily_elt,
-                cron_schedule="0 6 * * *",
+                cron_schedule="0 18 * * 1-5",
                 execution_timezone="America/New_York",
             )
         ],

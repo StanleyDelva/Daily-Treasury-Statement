@@ -16,3 +16,5 @@ logs/
 .env
 .dlt/secrets.toml
 .tmp_dagster_home_*/
+.dagster_home/
+*.cmd

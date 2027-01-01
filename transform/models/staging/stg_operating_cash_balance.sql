@@ -1,7 +1,13 @@
+with typed as (
+    select
+        {{ typed_columns(source('raw', 'operating_cash_balance')) }}
+    from {{ source('raw', 'operating_cash_balance') }}
+)
+
 select
-    record_date::date as record_date,
-    account_type,
-    open_today_bal::bigint as open_today_bal,
-    close_today_bal::bigint as close_today_bal,  -- null from April 18, 2022
-    open_month_bal::bigint as open_month_bal
-from {{ source('raw', 'operating_cash_balance') }}
+    t.*,
+    f.first_loaded_at as date_time_stamp
+from typed as t
+left join {{ ref('first_loaded') }} as f
+    on f.table_name = 'operating_cash_balance'
+    and f.record_date = t.record_date

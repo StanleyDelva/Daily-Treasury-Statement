@@ -1,14 +1,591 @@
+# Column descriptions come from the Treasury Daily Treasury Statement data dictionary.
 version: 2
 sources:
+
   - name: raw
     schema: raw
+    description: Daily Treasury Statement tables loaded by dlt. Treasury columns are stored as text.
     tables:
+
       - name: operating_cash_balance
+        description: Daily opening and closing balances of the Treasury's operating cash.
+        columns:
+          - name: record_date
+            description: The date that data was published.
+          - name: account_type
+            description: The type of account with an operating cash balance.
+          - name: close_today_bal
+            description: The closing balance at the end of business for the day. All figures are rounded
+              to the nearest million. Null values contained within this field are due to DTS structure
+              changes which occurred in April 2022.
+          - name: open_today_bal
+            description: The opening balance at the start of business for the day. All figures are
+              rounded to the nearest million.
+          - name: open_month_bal
+            description: The opening balance at the start of business on the first day of the month.
+              All figures are rounded to the nearest million.
+          - name: open_fiscal_year_bal
+            description: The opening balance at the start of business on the first day of the fiscal
+              year. The federal government's fiscal year starts October 1 and ends September 30. All
+              figures are rounded to the nearest million.
+          - name: table_nbr
+            description: The corresponding table number in the Daily Treasury Statement.
+          - name: table_nm
+            description: The name of the corresponding table in the Daily Treasury Statement.
+          - name: sub_table_name
+            description: Additional detail about the corresponding table in the Daily Treasury Statement.
+          - name: src_line_nbr
+            description: Indicates the row of the corresponding table on the Daily Treasury Statement
+              where a data point can be found. This can assist in structuring the data in a similar
+              format to the Daily Treasury Statement and in understanding potential hierarchies within
+              the table.
+          - name: record_fiscal_year
+            description: The fiscal year associated with record_date. The federal government's fiscal
+              year runs from October 1 to September 30.
+          - name: record_fiscal_quarter
+            description: 'The fiscal quarter associated with record_date. For the federal government
+              these quarters are: Q1 - October to December, Q2 - January to March, Q3 - April to June,
+              Q4 - July to September.'
+          - name: record_calendar_year
+            description: The calendar year associated with record_date.
+          - name: record_calendar_quarter
+            description: The calendar quarter associated with record_date.
+          - name: record_calendar_month
+            description: The calendar month associated with record_date.
+          - name: record_calendar_day
+            description: The calendar day associated with record_date.
+
       - name: deposits_withdrawals_operating_cash
+        description: Daily deposits to and withdrawals from the Treasury's operating cash, by category.
+        columns:
+          - name: record_date
+            description: The date that data was published.
+          - name: account_type
+            description: The type of account with operating cash transactions. Federal Reserve Account
+              represents the total amount that was withdrawn from the Federal Reserve Account for
+              the day. Short-Term Cash Investments represent an investment of excess cash for a short
+              amount of time to earn interest.
+          - name: transaction_type
+            description: Indicates whether the transaction amount represents deposits or withdrawals.
+          - name: transaction_catg
+            description: Tier one of a two-tier hierarchy for capturing operating cash transactions
+              for various types of account.
+          - name: transaction_catg_desc
+            description: Tier two of a two-tier hierarchy for capturing operating cash transactions
+              for various types of account. Null values contained within this field are due to DTS
+              structure changes which occurred in October 2024. Prior to October 2024, this field
+              only contained non-null values for records with a transaction category of Deposits by
+              States, Other Deposits, and Other Withdrawals.
+          - name: transaction_today_amt
+            description: The total value of operating cash deposits or withdrawals for the day. All
+              figures are rounded to the nearest million.
+          - name: transaction_mtd_amt
+            description: The month to date value of operating cash deposits or withdrawals for the
+              month. All figures are rounded to the nearest million.
+          - name: transaction_fytd_amt
+            description: The fiscal year to date value of operating cash deposits or withdrawals for
+              the fiscal year. All figures are rounded to the nearest million.
+          - name: table_nbr
+            description: The corresponding table number in the Daily Treasury Statement.
+          - name: table_nm
+            description: The name of the corresponding table in the Daily Treasury Statement.
+          - name: src_line_nbr
+            description: Indicates the row of the corresponding table on the Daily Treasury Statement
+              where a data point can be found. This can assist in structuring the data in a similar
+              format to the Daily Treasury Statement and in understanding potential hierarchies within
+              the table.
+          - name: record_fiscal_year
+            description: The fiscal year associated with record_date. The federal government's fiscal
+              year runs from October 1 to September 30.
+          - name: record_fiscal_quarter
+            description: 'The fiscal quarter associated with record_date. For the federal government
+              these quarters are: Q1 - October to December, Q2 - January to March, Q3 - April to June,
+              Q4 - July to September.'
+          - name: record_calendar_year
+            description: The calendar year associated with record_date.
+          - name: record_calendar_quarter
+            description: The calendar quarter associated with record_date.
+          - name: record_calendar_month
+            description: The calendar month associated with record_date.
+          - name: record_calendar_day
+            description: The calendar day associated with record_date.
+
       - name: public_debt_transactions
+        description: Daily issues and redemptions of Treasury securities, by security type.
+        columns:
+          - name: record_date
+            description: The date that data was published.
+          - name: transaction_type
+            description: Indicates whether the transaction amount represents public debt issues or
+              redemptions
+          - name: security_market
+            description: Indicates whether a security type is marketable or nonmarketable. Marketable
+              Debt includes Treasury Bills, Notes, Bonds, Floating Rate Notes, and Inflation-Protected
+              Securities where ownership can be transferred from one person or entity to another.
+              They can also be traded on the secondary market. Nonmarketable securities include Savings
+              Bonds, Government Account Series, State and Local Government Series, Domestic Series
+              and Foreign Series securities where legal ownership cannot be transferred.
+          - name: security_type
+            description: The type of debt instrument issued to raise money needed to operate the federal
+              government and pay off maturing obligations. Tier one of a two-tier hierarchy for capturing
+              public debt transactions for various security types. Bills are Treasury securities that
+              are sold at a discount from the par amount in terms ranging from days (cash management
+              bills) to 4, 8, 13, 26, and 52 weeks. Bonds are Treasury securities that earn a fixed
+              rate of interest every six months and are sold in terms of 20 and 30 years. Domestic
+              Series are nonmarketable interest and noninterest-bearing securities issued periodically
+              by the Treasury to the Resolution Funding Corporation (RFC) for investment of funds
+              authorized under section 21B of the Federal Home Loan Bank Act. Federal Financing Bank
+              is a government corporation and instrumentality of the United States, established in
+              1973 under the supervision of the Treasury with the primary mission to centralize and
+              reduce the borrowing costs of federal and federally-assisted agencies, ensuring that
+              government debt does not disrupt private financial markets. Foreign Series are zero
+              coupon bonds that were established to allow foreign countries to sell debt at a reasonable
+              rate while allowing the US government to guarantee their principal. Government Account
+              Series are non-marketable, non-transferable Treasury securities issued directly to federal
+              government trust funds and agencies. Hope Bonds represent the HOPE for Homeowners (H4H)
+              Program which was created by Congress to help those at risk of default and foreclosure
+              to refinance into more affordable, sustainable loans. Treasury Inflation-Protected Securities
+              have a principal value that increases with inflation and decreases with deflation (as
+              measured by the Consumer Price Index), while offering semiannual interest payments based
+              on this adjusted principal. Notes are Treasury securities that earn a fixed rate of
+              interest every six months and are sold in terms of 2, 3, 5, 7 and 10 years. State and
+              Local Series represents Treasury securities offered for sale to issuers of state and
+              local government tax-exempt debt to assist with compliance of yield restriction or arbitrage
+              rebate provisions of the Internal Revenue Code. United States Savings Securities are
+              issued directly to buyers (rather than auctioned) and are not traded in secondary markets.
+          - name: security_type_desc
+            description: Tier two of a two-tier hierarchy for capturing public debt transactions for
+              various security types. This field only contains non-null values for records with a
+              security type of Bills and United States Savings Securities. For records with null values
+              the security type value can be used as a substitute. Cash Issue Price is the par value
+              of Savings Bonds. Cash Management Series represents a Treasury bill not offered according
+              to a schedule, but offered as the government's borrowing needs warrant. Terms vary widely,
+              from a few days to hundreds of days. Interest Increment represents the savings bonds
+              interest. Regular Series Bills are government securities issued in terms from 4 weeks
+              to 52 weeks. This does not include Cash Management Bills.
+          - name: transaction_today_amt
+            description: The total value of public debt issues or redemptions for the day. All figures
+              are rounded to the nearest million.
+          - name: transaction_mtd_amt
+            description: The month to date value of public debt issues or redemptions for the month.
+              All figures are rounded to the nearest million.
+          - name: transaction_fytd_amt
+            description: The fiscal year to date value of public debt issues or redemptions for the
+              fiscal year. All figures are rounded to the nearest million.
+          - name: table_nbr
+            description: The corresponding table number in the Daily Treasury Statement.
+          - name: table_nm
+            description: The name of the corresponding table in the Daily Treasury Statement.
+          - name: src_line_nbr
+            description: Indicates the row of the corresponding table on the Daily Treasury Statement
+              where a data point can be found. This can assist in structuring the data in a similar
+              format to the Daily Treasury Statement and in understanding potential hierarchies within
+              the table.
+          - name: record_fiscal_year
+            description: The fiscal year associated with record_date. The federal government's fiscal
+              year runs from October 1 to September 30.
+          - name: record_fiscal_quarter
+            description: 'The fiscal quarter associated with record_date. For the federal government
+              these quarters are: Q1 - October to December, Q2 - January to March, Q3 - April to June,
+              Q4 - July to September.'
+          - name: record_calendar_year
+            description: The calendar year associated with record_date.
+          - name: record_calendar_quarter
+            description: The calendar quarter associated with record_date.
+          - name: record_calendar_month
+            description: The calendar month associated with record_date.
+          - name: record_calendar_day
+            description: The calendar day associated with record_date.
+
       - name: adjustment_public_debt_transactions_cash_basis
+        description: Daily adjustments that convert public debt issues and redemptions to a cash basis.
+        columns:
+          - name: record_date
+            description: The date that data was published.
+          - name: transaction_type
+            description: Indicates whether the transaction amount represents cash basis adjustments
+              to public debt issues or redemptions.
+          - name: adj_type
+            description: Tier one of a two-tier hierarchy for capturing cash basis adjustments of
+              public debt transactions for various security types.
+          - name: adj_type_desc
+            description: Tier two of a two-tier hierarchy for capturing cash basis adjustments of
+              public debt transactions for various security types. This field only contains non-null
+              values for records with an adjustment type of Discount on New Issues, Bills (-), and
+              Bonds and Notes (-).
+          - name: adj_today_amt
+            description: The total value of cash basis adjustments to public debt issues or redemptions
+              for the day. All figures are rounded to the nearest million.
+          - name: adj_mtd_amt
+            description: The month to date value of cash basis adjustments to public debt issues or
+              redemptions for the month. All figures are rounded to the nearest million.
+          - name: adj_fytd_amt
+            description: The fiscal year to date value of cash basis adjustments to public debt issues
+              or redemptions for the fiscal year. All figures are rounded to the nearest million.
+          - name: table_nbr
+            description: The corresponding table number in the Daily Treasury Statement.
+          - name: table_nm
+            description: The name of the corresponding table in the Daily Treasury Statement.
+          - name: sub_table_name
+            description: Additional detail about the corresponding table in the Daily Treasury Statement.
+              Null values contained within this field are due to DTS structure changes which occurred
+              in September 2022.
+          - name: src_line_nbr
+            description: Indicates the row of the corresponding table on the Daily Treasury Statement
+              where a data point can be found. This can assist in structuring the data in a similar
+              format to the Daily Treasury Statement and in understanding potential hierarchies within
+              the table.
+          - name: record_fiscal_year
+            description: The fiscal year associated with record_date. The federal government's fiscal
+              year runs from October 1 to September 30.
+          - name: record_fiscal_quarter
+            description: 'The fiscal quarter associated with record_date. For the federal government
+              these quarters are: Q1 - October to December, Q2 - January to March, Q3 - April to June,
+              Q4 - July to September.'
+          - name: record_calendar_year
+            description: The calendar year associated with record_date.
+          - name: record_calendar_quarter
+            description: The calendar quarter associated with record_date.
+          - name: record_calendar_month
+            description: The calendar month associated with record_date.
+          - name: record_calendar_day
+            description: The calendar day associated with record_date.
+
       - name: debt_subject_to_limit
+        description: Daily balances of federal debt by category, and the statutory debt limit.
+        columns:
+          - name: record_date
+            description: The date that data was published.
+          - name: debt_catg
+            description: Tier one of a two-tier hierarchy for capturing cash basis adjustments of
+              various debt types. Debt Held by the Public represents All federal debt held by individuals,
+              corporations, state or local governments, Federal Reserve Bank, foreign governments,
+              and other entities outside the United States Government less Federal Financing Bank
+              securities. Debt Not Subject to Limit represents debt consisting of Unamortized Discount
+              on Treasury Bills and Zero Coupon Treasury Bonds, Other Debt (old debt issued before
+              1917 and old currency called United States Notes), Debt held by the Federal Financing
+              Bank and Guaranteed Debt of Government Agencies. Other Debt Not Subject to Limit includes
+              United States Notes, National and Federal Reserve Bank Notes assumed by the United States
+              on Deposit of lawful money for their retirement, Silver Certificates (Act of June 24
+              1967), and other securities. Debt Subject to Limit represents the Total Public Debt
+              Outstanding adjusted for Unamortized Discount on Treasury Bills and Zero Coupon Treasury
+              Bonds, Other Debt (old debt issued before 1917 and old currency called United States
+              Notes), Debt held by the Federal Financing Bank and Guaranteed Debt of Government Agencies.
+              Intragovernmental Holdings is Federal debt owed by the federal government to itself.
+              Most of this debt is held by trust funds, such as Social Security and Medicare. Statutory
+              Debt Limit is the legal maximum on the total amount of national debt the U.S. government
+              is allowed to incur and often referred to as the debt ceiling.
+          - name: debt_catg_desc
+            description: Tier two of a two-tier hierarchy for capturing cash basis adjustments of
+              various debt types. This field only contains non-null values for records with a debt
+              category of Debt Not Subject to Limit and Other Debt Subject to Limit. For records with
+              null values the debt category value can be used as a substitute. Federal Financing Bank
+              is a government corporation and instrumentality of the United States, established in
+              1973 under the supervision of the Treasury with the primary mission to centralize and
+              reduce the borrowing costs of federal and federally-assisted agencies, ensuring that
+              government debt does not disrupt private financial markets. Guaranteed Debt of Federal
+              Agencies represents debentures issued (series MM) by FHA that are redeemable with 3
+              months' notification. Hope Bonds represent the HOPE for Homeowners (H4H) Program which
+              was created by Congress to help those at risk of default and foreclosure to refinance
+              into more affordable, sustainable loans. Repo Investment or Repurchase Agreement represents
+              an agreement whereby the transferor, a repo party, transfers a security to a transferee,
+              a repo counterparty, in exchange for cash and concurrently agrees to reacquire that
+              security at a future date for an amount equal to the cash exchanged plus a stipulated
+              interest factor. In most cases, the securities do not change hands and the buyer does
+              not have the right to sell them. Repurchase agreements are treated as collateralized
+              loans instead of transactions in the instrument. Unamortized Discount represents the
+              discount adjustment on Treasury bills and zero-coupon bonds.
+          - name: close_today_bal
+            description: The closing balance at the end of business for the day. All figures are rounded
+              to the nearest million.
+          - name: open_today_bal
+            description: The opening balance at the start of business for the day. All figures are
+              rounded to the nearest million.
+          - name: open_month_bal
+            description: The opening balance at the start of business on the first day of the month.
+              All figures are rounded to the nearest million.
+          - name: open_fiscal_year_bal
+            description: The opening balance at the start of business on the first day of the fiscal
+              year. The federal government's fiscal year starts October 1 and ends September 30. All
+              figures are rounded to the nearest million.
+          - name: table_nbr
+            description: The corresponding table number in the Daily Treasury Statement.
+          - name: table_nm
+            description: The name of the corresponding table in the Daily Treasury Statement.
+          - name: sub_table_name
+            description: Additional detail about the corresponding table in the Daily Treasury Statement.
+          - name: src_line_nbr
+            description: Indicates the row of the corresponding table on the Daily Treasury Statement
+              where a data point can be found. This can assist in structuring the data in a similar
+              format to the Daily Treasury Statement and in understanding potential hierarchies within
+              the table.
+          - name: record_fiscal_year
+            description: The fiscal year associated with record_date. The federal government's fiscal
+              year runs from October 1 to September 30.
+          - name: record_fiscal_quarter
+            description: 'The fiscal quarter associated with record_date. For the federal government
+              these quarters are: Q1 - October to December, Q2 - January to March, Q3 - April to June,
+              Q4 - July to September.'
+          - name: record_calendar_year
+            description: The calendar year associated with record_date.
+          - name: record_calendar_quarter
+            description: The calendar quarter associated with record_date.
+          - name: record_calendar_month
+            description: The calendar month associated with record_date.
+          - name: record_calendar_day
+            description: The calendar day associated with record_date.
+
       - name: inter_agency_tax_transfers
+        description: Daily tax transfers between federal agencies.
+        columns:
+          - name: record_date
+            description: The date that data was published.
+          - name: classification
+            description: The classification of each inter-agency tax transfer for capturing transfers
+              from various sources. Inter-agency Transfers are transfers between federal agencies
+              that involves two or more different appropriations, funds, or receipt accounts. Corporation
+              Income Taxes represent corporate income tax collected, as well as unrelated business
+              income tax collected from tax-exempt organizations. Unrelated business income tax refers
+              to an activity engaged in by a tax-exempt organization that is not related to the tax-exempt
+              purpose of the organization (e.g., charitable, educational, etc.). Excise Taxes represent
+              taxes that are paid when purchases are made on specific goods. Railroad Retirement Taxes
+              represents taxes that are paid to fund railroad worker retirement benefits. Withheld
+              Income and Employment Taxes represents Individual taxes that come in electronically
+              through the Electronic Federal Tax Payment System (EFTPS).
+          - name: today_amt
+            description: The total value of inter-agency tax transfers for the day. All figures are
+              rounded to the nearest million.
+          - name: mtd_amt
+            description: The month to date value of inter-agency tax transfers for the month. All
+              figures are rounded to the nearest million.
+          - name: fytd_amt
+            description: The fiscal year to date value of inter-agency tax transfers for the fiscal
+              year. All figures are rounded to the nearest million.
+          - name: table_nbr
+            description: The corresponding table number in the Daily Treasury Statement.
+          - name: table_nm
+            description: The name of the corresponding table in the Daily Treasury Statement.
+          - name: sub_table_name
+            description: Additional detail about the corresponding table in the Daily Treasury Statement.
+          - name: src_line_nbr
+            description: Indicates the row of the corresponding table on the Daily Treasury Statement
+              where a data point can be found. This can assist in structuring the data in a similar
+              format to the Daily Treasury Statement and in understanding potential hierarchies within
+              the table.
+          - name: record_fiscal_year
+            description: The fiscal year associated with record_date. The federal government's fiscal
+              year runs from October 1 to September 30.
+          - name: record_fiscal_quarter
+            description: 'The fiscal quarter associated with record_date. For the federal government
+              these quarters are: Q1 - October to December, Q2 - January to March, Q3 - April to June,
+              Q4 - July to September.'
+          - name: record_calendar_year
+            description: The calendar year associated with record_date.
+          - name: record_calendar_quarter
+            description: The calendar quarter associated with record_date.
+          - name: record_calendar_month
+            description: The calendar month associated with record_date.
+          - name: record_calendar_day
+            description: The calendar day associated with record_date.
+
       - name: income_tax_refunds_issued
+        description: Daily federal income tax refunds, by refund type.
+        columns:
+          - name: record_date
+            description: The date that data was published.
+          - name: tax_refund_type
+            description: Tier one of a two-tier hierarchy for categorizing federal tax refunds. Indicates
+              whether the refunds were to individuals or businesses. IRS Refunds Individual represents
+              the amount that the Internal Revenue Service will pay to a taxpayer based on an overpayment
+              of estimated tax or employer withholding taxes during the year. IRS Tax Refunds Business
+              represents refunds of taxes on corporation income and on unrelated business income from
+              tax-exempt organizations. The Advanced Child Tax Credit allows eligible families to
+              receive a portion of their Child Tax Credit in periodic payments before filing their
+              tax return, providing earlier access to funds. An Economic Impact Payment (EIP) is a
+              government-issued payment to eligible individuals, designed as an advance tax credit
+              to provide financial relief during the COVID-19 pandemic.
+          - name: tax_refund_type_desc
+            description: Tier two of a two-tier hierarchy for categorizing federal tax refunds. Indicates
+              whether the refunds were transmitted by check or electronic funds transfer (EFT). Null
+              values contained within this field are due to DTS structure changes which occurred in
+              February 2023.
+          - name: tax_refund_today_amt
+            description: The total value of federal tax refunds for the day. All figures are rounded
+              to the nearest million.
+          - name: tax_refund_mtd_amt
+            description: The month to date value of federal tax refunds for the month. All figures
+              are rounded to the nearest million.
+          - name: tax_refund_fytd_amt
+            description: The fiscal year to date value of federal tax refunds for the fiscal year.
+              All figures are rounded to the nearest million.
+          - name: table_nbr
+            description: The corresponding table number in the Daily Treasury Statement.
+          - name: table_nm
+            description: The name of the corresponding table in the Daily Treasury Statement.
+          - name: sub_table_name
+            description: Additional detail about the corresponding table in the Daily Treasury Statement.
+          - name: src_line_nbr
+            description: Indicates the row of the corresponding table on the Daily Treasury Statement
+              where a data point can be found. This can assist in structuring the data in a similar
+              format to the Daily Treasury Statement and in understanding potential hierarchies within
+              the table.
+          - name: record_fiscal_year
+            description: The fiscal year associated with record_date. The federal government's fiscal
+              year runs from October 1 to September 30.
+          - name: record_fiscal_quarter
+            description: 'The fiscal quarter associated with record_date. For the federal government
+              these quarters are: Q1 - October to December, Q2 - January to March, Q3 - April to June,
+              Q4 - July to September.'
+          - name: record_calendar_year
+            description: The calendar year associated with record_date.
+          - name: record_calendar_quarter
+            description: The calendar quarter associated with record_date.
+          - name: record_calendar_month
+            description: The calendar month associated with record_date.
+          - name: record_calendar_day
+            description: The calendar day associated with record_date.
+
       - name: federal_tax_deposits
+        description: Daily federal tax deposits, by deposit type.
+        columns:
+          - name: record_date
+            description: The date that data was published.
+          - name: tax_deposit_type
+            description: Tier one of a two-tier hierarchy for capturing federal tax deposits from
+              various sources. Cash Federal Tax Deposits - Direct represents that taxpayers remit
+              payment(s) with their returns. Cash Federal Tax Deposits - Through Depositaries represents
+              that taxpayers do not make payments directly to the IRS. Taxpayers that have a deposit
+              requirement (such as employment tax, excise tax, and corporate income tax) are required
+              to pay electronically through Electronic Funds Transfer. Corporation Income Taxes represents
+              corporate income tax collected, as well as unrelated business income tax collected from
+              tax-exempt organizations. Unrelated business income tax refers to an activity engaged
+              in by a tax-exempt organization that is not related to the tax-exempt purpose of the
+              organization (e.g., charitable, educational, etc.). Estate and Gift Taxes & Misc IRS
+              Rcpts represents taxes paid on the transfer of a gift or an estate during life or at
+              death. Excise Taxes represents taxes that are paid when purchases are made on specific
+              goods. Federal Unemployment Taxes represents the taxes that are paid to collect revenue
+              that is then allocated to state unemployment agencies to pay to unemployed workers who
+              are eligible. Most employers pay both a Federal and a state unemployment tax. Individual
+              Income Taxes represent collections made in conjunction with individual income tax returns.
+              Inter-agency Transfers represents transfers between federal agencies that involves two
+              or more different appropriations, funds, or receipt accounts. Railroad Retirement Taxes
+              represents taxes that are paid to fund railroad worker retirement benefits. The Treasury
+              Tax and Loan Program (TT&L) which was suspended by Treasury in November 2008. This term
+              refers to the investment of excess operating funds with participating financial institutions
+              with a predetermined rate resulting from a bidding process for a predetermined period
+              of time. Withheld Income and Employment Taxes represents individual taxes that come
+              in electronically through the Electronic Federal Tax Payment System (EFTPS).
+          - name: tax_deposit_type_desc
+            description: Tier two of a two-tier hierarchy for capturing federal tax deposits from
+              various sources. This field only contains non-null values for records with a federal
+              tax deposit type of Cash Federal Tax Deposits and These Receipts Were Deposited In.
+              For records with null values the federal tax deposit type value can be used as a substitute.
+          - name: tax_deposit_today_amt
+            description: The total value of federal tax deposits for the day. All figures are rounded
+              to the nearest million.
+          - name: tax_deposit_mtd_amt
+            description: The month to date value of federal tax deposits for the month. All figures
+              are rounded to the nearest million.
+          - name: tax_deposit_fytd_amt
+            description: The fiscal year to date value of federal tax deposits for the fiscal year.
+              All figures are rounded to the nearest million.
+          - name: table_nbr
+            description: The corresponding table number in the Daily Treasury Statement.
+          - name: table_nm
+            description: The name of the corresponding table in the Daily Treasury Statement.
+          - name: sub_table_name
+            description: Additional detail about the corresponding table in the Daily Treasury Statement.
+          - name: src_line_nbr
+            description: Indicates the row of the corresponding table on the Daily Treasury Statement
+              where a data point can be found. This can assist in structuring the data in a similar
+              format to the Daily Treasury Statement and in understanding potential hierarchies within
+              the table.
+          - name: record_fiscal_year
+            description: The fiscal year associated with record_date. The federal government's fiscal
+              year runs from October 1 to September 30.
+          - name: record_fiscal_quarter
+            description: 'The fiscal quarter associated with record_date. For the federal government
+              these quarters are: Q1 - October to December, Q2 - January to March, Q3 - April to June,
+              Q4 - July to September.'
+          - name: record_calendar_year
+            description: The calendar year associated with record_date.
+          - name: record_calendar_quarter
+            description: The calendar quarter associated with record_date.
+          - name: record_calendar_month
+            description: The calendar month associated with record_date.
+          - name: record_calendar_day
+            description: The calendar day associated with record_date.
+
       - name: short_term_cash_investments
+        description: Daily short-term investments of excess operating cash.
+        columns:
+          - name: record_date
+            description: The date that data was published.
+          - name: transaction_type
+            description: Tier one of a two-tier hierarchy for categorizing short-term cash investments.
+              Indicates whether the transaction amount represents deposits or withdrawals.
+          - name: transaction_type_desc
+            description: Tier two of a two-tier hierarchy for categorizing short-term cash investments.
+              This field only contains null values for records with a transaction type value of Opening
+              Balance Today and Closing Balance Today. Withdrawals - Depositary Initiated (relevant
+              to the Treasury Tax & Loan Program (TT&L)) refers to the TT&L Depositary voluntary withdrawal
+              of Treasury deposits from the TT&L depositary's main note balance account and remitted
+              to the Treasury's General Account. Repo Investment represents an agreement whereby the
+              transferor, a repo party, transfers a security to a transferee, a repo counterparty,
+              in exchange for cash and concurrently agrees to reacquire that security at a future
+              date for an amount equal to the cash exchanged plus a stipulated interest factor. In
+              most cases, the securities do not change hands and the buyer does not have the right
+              to sell them. Repurchase agreements are treated as collateralized loans instead of transactions
+              in the instrument. Special Direct Investment (relevant to the TT&L program) refers to
+              the placement of Treasury funds with a designated TT&L depositary and a corresponding
+              increase in a depositary's main note balance, where the investment specifically is identified
+              as special direct Investment, and the investment may be secured by collateral retained
+              in the possession of the depositary pursuant to the terms of 203.24(c)(2)(i). Term Investment
+              (relevant to the TT&L program) refers to the investment of excess operating funds with
+              participating financial institutions with a predetermined rate resulting from a bidding
+              process for a predetermined period of time. Transfers from Depositaries (relevant to
+              the TT&L program) refers to total withdrawals of Treasury deposits from TT&L depositary
+              main note balance accounts, Term investments, and Repo investments. The funds are deposited
+              into the Treasury's General Account. Withdrawals - Treasury Initiated (relevant to the
+              TT&L program) refers to the Treasury initiated withdrawal of Treasury deposits from
+              the TT&L.
+          - name: depositary_type_a_amt
+            description: The amount of deposits or withdrawals for depositary type A. All figures
+              are rounded to the nearest million.
+          - name: depositary_type_b_amt
+            description: The amount of deposits or withdrawals for depositary type B. All figures
+              are rounded to the nearest million.
+          - name: depositary_type_c_amt
+            description: The amount of deposits or withdrawals for depositary type C. All figures
+              are rounded to the nearest million.
+          - name: total_amt
+            description: Total amount of transactions across all depositary types for the day. All
+              figures are rounded to the nearest million.
+          - name: table_nbr
+            description: The corresponding table number in the Daily Treasury Statement.
+          - name: table_nm
+            description: The name of the corresponding table in the Daily Treasury Statement.
+          - name: sub_table_name
+            description: Additional detail about the corresponding table in the Daily Treasury Statement.
+          - name: src_line_nbr
+            description: Indicates the row of the corresponding table on the Daily Treasury Statement
+              where a data point can be found. This can assist in structuring the data in a similar
+              format to the Daily Treasury Statement and in understanding potential hierarchies within
+              the table.
+          - name: record_fiscal_year
+            description: The fiscal year associated with record_date. The federal government's fiscal
+              year runs from October 1 to September 30.
+          - name: record_fiscal_quarter
+            description: 'The fiscal quarter associated with record_date. For the federal government
+              these quarters are: Q1 - October to December, Q2 - January to March, Q3 - April to June,
+              Q4 - July to September.'
+          - name: record_calendar_year
+            description: The calendar year associated with record_date.
+          - name: record_calendar_quarter
+            description: The calendar quarter associated with record_date.
+          - name: record_calendar_month
+            description: The calendar month associated with record_date.
+          - name: record_calendar_day
+            description: The calendar day associated with record_date.
+      - name: _dlt_loads
+        description: Load log written by dlt, with one row per load.
